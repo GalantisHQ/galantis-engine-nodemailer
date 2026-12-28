@@ -1,0 +1,376 @@
+{
+  "$ref": "#/$defs/MessageSendRequest",
+  "$defs": {
+    "MessageSendRequest": {
+      "type": "object",
+      "required": [
+        "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "type": [
+            "string",
+            "array"
+          ],
+          "minLength": 1,
+          "maxLength": 320,
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          }
+        },
+        "channel": {
+          "$ref": "#/$defs/MessageChannel"
+        },
+        "channel_account_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "category": {
+          "$ref": "#/$defs/MessageSendCategory"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 92160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 92160
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reply_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headers": {
+          "type": "object",
+          "maxProperties": 10,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,76}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              }
+            }
+          }
+        },
+        "attachments": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "filename",
+              "content"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "filename": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "content": {
+                "type": "string",
+                "minLength": 4,
+                "maxLength": 13333336
+              },
+              "content_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "content_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        "cc": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "maxLength": 320,
+          "items": {
+            "type": "string",
+            "maxLength": 320
+          },
+          "maxItems": 10
+        },
+        "bcc": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "maxLength": 320,
+          "items": {
+            "type": "string",
+            "maxLength": 320
+          },
+          "maxItems": 10
+        },
+        "media": {
+          "$ref": "#/$defs/MessageSendMedia"
+        },
+        "template": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "language": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          }
+        },
+        "content_item_version": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "variables": {
+          "type": "object",
+          "maxProperties": 64,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^send\\.[a-z0-9_]{1,64}$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "maxLength": 1024,
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            }
+          }
+        },
+        "fallback": {
+          "$ref": "#/$defs/MessageSendFallback"
+        },
+        "valid_for": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 43200
+        },
+        "scheduled_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "consent_basis": {
+          "type": "object",
+          "required": [
+            "consent_record_id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "consent_record_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      }
+    },
+    "MessageSendFallback": {
+      "type": "object",
+      "required": [
+        "channel",
+        "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "channel": {
+          "$ref": "#/$defs/MessageChannel"
+        },
+        "channel_account_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 92160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 92160
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reply_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "media": {
+          "$ref": "#/$defs/MessageSendMedia"
+        },
+        "template": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "language": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          }
+        },
+        "content_item_version": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "variables": {
+          "type": "object",
+          "maxProperties": 64,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^send\\.[a-z0-9_]{1,64}$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "maxLength": 1024,
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            }
+          }
+        }
+      }
+    },
+    "MessageSendMedia": {
+      "type": "object",
+      "required": [
+        "media_asset_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "media_asset_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "caption": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        },
+        "file_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        }
+      }
+    },
+    "MessageChannel": {
+      "type": "string",
+      "enum": [
+        "whatsapp",
+        "email"
+      ],
+      "x-galantis-extensible": true
+    },
+    "MessageSendCategory": {
+      "type": "string",
+      "enum": [
+        "marketing",
+        "transactional",
+        "authentication"
+      ],
+      "x-galantis-extensible": true
+    }
+  }
+}

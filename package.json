@@ -1,0 +1,66 @@
+{
+  "name": "nodemailer-galantis-transport",
+  "version": "1.0.0",
+  "description": "Nodemailer transport that sends over HTTPS with Galantis Engine, where a host blocks the mail ports too.",
+  "keywords": [
+    "nodemailer",
+    "nodemailer-transport",
+    "nodemailer-plugin",
+    "email",
+    "transactional-email",
+    "email-api",
+    "https",
+    "galantis",
+    "galantis-engine"
+  ],
+  "homepage": "https://www.galantis.com/engine/nodemailer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GalantisHQ/galantis-engine-nodemailer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GalantisHQ/galantis-engine-nodemailer/issues",
+    "email": "support@galantis.com"
+  },
+  "license": "MIT",
+  "author": "Galantis <support@galantis.com> (https://www.galantis.com/engine)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "commonjs",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "npm run build && tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mts",
+    "live": "npm run build && node tests/live.mts",
+    "test:10": "npm run build && NODEMAILER=nodemailer-10 node --test tests/*.test.mts",
+    "prepublishOnly": "npm run check",
+    "check": "npm run typecheck && npm test && npm run test:10"
+  },
+  "peerDependencies": {
+    "nodemailer": "^10.0.0 || ^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "ajv": "8.21.0",
+    "nodemailer": "11.4.1",
+    "nodemailer-10": "npm:nodemailer@10.6.11",
+    "typescript": "5.9.3"
+  }
+}

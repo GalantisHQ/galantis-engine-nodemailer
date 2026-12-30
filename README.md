@@ -23,15 +23,16 @@ const transporter = nodemailer.createTransport(
 )
 
 const info = await transporter.sendMail({
-  from: 'Your Shop <orders@news.yourshop.com>',
-  to: 'ada@example.com',
+  to: 'delivered@test.galantisemail.com',
   subject: 'Your order 1001 is packed',
   text: 'It leaves today.',
 })
 console.log(info.messageId)
 ```
 
-Make a key in the [console](https://console.engine.galantis.com). With a sandbox key you write to [our test addresses](https://www.galantis.com/engine/sandbox), such as `delivered@test.galantisemail.com`, and nothing leaves. `const { galantis } = require('nodemailer-galantis-transport')` works too.
+[Sign up](https://console.engine.galantis.com/sign-up) and you get a sandbox key: no domain, no card. Put it in `GALANTIS_API_KEY`. The address above is [a test address](https://www.galantis.com/engine/sandbox), and nothing leaves.
+
+To write to people, take a production key and add `from: 'Your Shop <orders@news.yourshop.com>'`, on a domain you verified. `const { galantis } = require('nodemailer-galantis-transport')` works too.
 
 ## Options
 

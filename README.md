@@ -2,7 +2,7 @@
 
 # Galantis Engine for Nodemailer
 
-[![npm version](https://img.shields.io/npm/v/nodemailer-galantis-transport?label=npm&color=143cff)](https://www.npmjs.com/package/nodemailer-galantis-transport) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/nodemailer-galantis-engine?label=npm&color=143cff)](https://www.npmjs.com/package/nodemailer-galantis-engine) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
 
 [Guide for Nodemailer](https://www.galantis.com/engine/nodemailer) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
@@ -11,12 +11,12 @@ A Nodemailer transport that sends each email with one HTTPS call to [Galantis En
 For Nodemailer 10 and 11, on Node 20 and later. No other package comes with it.
 
 ```bash
-npm install nodemailer nodemailer-galantis-transport
+npm install nodemailer nodemailer-galantis-engine
 ```
 
 ```js
 import nodemailer from 'nodemailer'
-import { galantis } from 'nodemailer-galantis-transport'
+import { galantis } from 'nodemailer-galantis-engine'
 
 const transporter = nodemailer.createTransport(
   galantis({ apiKey: process.env.GALANTIS_API_KEY }),
@@ -32,7 +32,7 @@ console.log(info.messageId)
 
 [Sign up](https://console.engine.galantis.com/sign-up) and you get a sandbox key: no domain, no card. Put it in `GALANTIS_API_KEY`. The address above is [a test address](https://www.galantis.com/engine/sandbox), and nothing leaves.
 
-To write to people, take a production key and add `from: 'Your Shop <orders@news.yourshop.com>'`, on a domain you verified. `const { galantis } = require('nodemailer-galantis-transport')` works too.
+To write to people, take a production key and add `from: 'Your Shop <orders@news.yourshop.com>'`, on a domain you verified. `const { galantis } = require('nodemailer-galantis-engine')` works too.
 
 ## Options
 

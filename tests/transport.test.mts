@@ -66,7 +66,7 @@ test('each call says which package and version it comes from', async () => {
   await send()
   const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(api.calls[0]?.headers['galantis-client'], `nodemailer/${version}`)
-  assert.equal(name, 'nodemailer-galantis-transport')
+  assert.equal(name, 'nodemailer-galantis-engine')
   assert.equal(galantis({ apiKey: 'gk_test' }).version, version)
 })
 

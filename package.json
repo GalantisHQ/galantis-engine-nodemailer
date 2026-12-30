@@ -1,6 +1,6 @@
 {
-  "name": "nodemailer-galantis-transport",
-  "version": "1.0.0",
+  "name": "nodemailer-galantis-engine",
+  "version": "1.0.1",
   "description": "Nodemailer transport that sends over HTTPS with Galantis Engine, where a host blocks the mail ports too.",
   "keywords": [
     "nodemailer",
